@@ -54,3 +54,10 @@ All functions coerce their sequence arguments with unsigned 32-bit semantics,
 so passing `-1` or `2^32` is equivalent to passing `0xffffffff` or `0`. Passing
 `NaN` or `Infinity` throws a `TypeError`; a negative window size throws a
 `RangeError`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
